@@ -65,8 +65,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.out:
         out_path = Path(args.out)
-        if not out_path.is_absolute() and not out_path.parent.exists() and out_path.parent != Path():
-            out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(rendered, encoding="utf-8")
         if not args.quiet:
             print(f"[✓] Отчёт сохранён: {out_path}", file=sys.stderr)
