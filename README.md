@@ -92,6 +92,11 @@ python cli.py examples/tz_flow_raw.md --provider openai --model gpt-4o-mini
 python cli.py examples/tz_flow_raw.md --offline --format html --out out/review.html
 ```
 
+Дополнительно: `--note "текст"` передаёт модели замечание аналитика к контексту,
+`--quiet` убирает статусные строки из stderr (отчёт в stdout остаётся чистым и
+подходит для конвейера, например `--format json | jq`). Папка для `--out` создаётся
+автоматически. Если файл ТЗ не найден или не читается, код возврата — `2`.
+
 ### Из Python
 
 ```python
